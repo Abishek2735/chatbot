@@ -1,5 +1,12 @@
 require("dotenv").config({ path: require("path").resolve(__dirname, "../.env") });
 
+process.on("uncaughtException", (err) => {
+  console.error("[UNCAUGHT]", err.message);
+});
+process.on("unhandledRejection", (reason) => {
+  console.error("[UNHANDLED REJECTION]", reason);
+});
+
 const express = require("express");
 const http = require("http");
 const { Server } = require("socket.io");

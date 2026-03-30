@@ -9,6 +9,7 @@ import Landing from "./pages/Landing";
 import Unauthorized from "./pages/Unauthorized";
 import TeacherLogin from "./pages/auth/TeacherLogin";
 import StudentLogin from "./pages/auth/StudentLogin";
+import StudentRegister from "./pages/auth/StudentRegister";
 
 // Layouts
 import TeacherLayout from "./layouts/TeacherLayout";
@@ -39,6 +40,7 @@ export default function App() {
             <Route path="/" element={<Landing />} />
             <Route path="/auth/teacher-login" element={<TeacherLogin />} />
             <Route path="/auth/student-login" element={<StudentLogin />} />
+            <Route path="/auth/student-register" element={<StudentRegister />} />
             <Route path="/unauthorized" element={<Unauthorized />} />
 
             {/* Teacher — protected */}

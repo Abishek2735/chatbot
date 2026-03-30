@@ -3,14 +3,25 @@ const BASE_URL = import.meta.env.VITE_API_URL || "";
 async function request<T>(method: string, path: string, body?: unknown, token?: string): Promise<T> {
   const headers: Record<string, string> = { "Content-Type": "application/json" };
   if (token) headers["Authorization"] = `Bearer ${token}`;
-  const res = await fetch(`${BASE_URL}${path}`, {
-    method,
-    headers,
-    body: body ? JSON.stringify(body) : undefined,
-  });
-  const data = await res.json();
+  let res: Response;
+  try {
+    res = await fetch(`${BASE_URL}${path}`, {
+      method,
+      headers,
+      body: body ? JSON.stringify(body) : undefined,
+    });
+  } catch {
+    throw new Error("Cannot reach server. Please try again in a moment.");
+  }
+  let data: Record<string, string> = {};
+  try {
+    const text = await res.text();
+    if (text) data = JSON.parse(text);
+  } catch {
+    throw new Error(`Server error (status ${res.status}). Please try again.`);
+  }
   if (!res.ok) throw new Error(data.error || `Request failed: ${res.status}`);
-  return data;
+  return data as T;
 }
 
 export const api = {
@@ -24,6 +35,10 @@ export const api = {
     api.post<{ token: string; userId: string; name: string; role: string }>("/api/auth/teacher/register", { email, password, name }),
   studentLogin: (name: string, roomCode: string) =>
     api.post<{ token: string; userId: string; name: string; role: string; roomCode: string }>("/api/auth/student/login", { name, roomCode }),
+  studentLoginEmail: (email: string, password: string) =>
+    api.post<{ token: string; userId: string; name: string; role: string }>("/api/auth/student/login-email", { email, password }),
+  studentRegister: (data: { name: string; email: string; studentId: string; year: string; course: string; password: string }) =>
+    api.post<{ token: string; userId: string; name: string; role: string }>("/api/auth/student/register", data),
 
   // Sessions
   createSession: (body: unknown, token: string) =>
@@ -55,12 +70,23 @@ export const api = {
     form.append("audio", blob, "audio.webm");
     form.append("sessionId", sessionId);
     form.append("language", language);
-    const res = await fetch(`${BASE_URL}/api/transcription/chunk`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${token}` },
-      body: form,
-    });
-    const data = await res.json();
+    let res: Response;
+    try {
+      res = await fetch(`${BASE_URL}/api/transcription/chunk`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+        body: form,
+      });
+    } catch {
+      throw new Error("Cannot reach server.");
+    }
+    let data: { text?: string; language?: string; error?: string } = {};
+    try {
+      const text = await res.text();
+      if (text) data = JSON.parse(text);
+    } catch {
+      throw new Error("Transcription failed (server error)");
+    }
     if (!res.ok) throw new Error(data.error || "Transcription failed");
     return data as { text: string; language: string };
   },
