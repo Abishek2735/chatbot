@@ -5,30 +5,30 @@
 
 export const API_CONFIG = {
   // Speech-to-Text
-  sttKey: process.env.NEXT_PUBLIC_STT_API_KEY || '',
+  sttKey: import.meta.env.VITE_STT_API_KEY || '',
   sttEndpoint: 'https://speech.googleapis.com/v1/speech:recognize',
   
   // Translation
-  translateKey: process.env.NEXT_PUBLIC_TRANSLATE_API_KEY || '',
+  translateKey: import.meta.env.VITE_TRANSLATE_API_KEY || '',
   translateEndpoint: 'https://translation.googleapis.com/language/translate/v2',
   
   // LLM for Summarization
-  llmKey: process.env.NEXT_PUBLIC_LLM_API_KEY || '',
+  llmKey: import.meta.env.VITE_LLM_API_KEY || '',
   llmEndpoint: 'https://api.openai.com/v1/chat/completions',
   
   // Text-to-Speech
-  ttsKey: process.env.NEXT_PUBLIC_TTS_API_KEY || '',
+  ttsKey: import.meta.env.VITE_TTS_API_KEY || '',
   ttsEndpoint: 'https://texttospeech.googleapis.com/v1/text:synthesize',
   
   // Backend
-  baseUrl: process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:5000',
-  wsUrl: process.env.NEXT_PUBLIC_WS_URL || 'ws://localhost:5000',
+  baseUrl: import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000',
+  wsUrl: import.meta.env.VITE_WS_URL || 'ws://localhost:5000',
   
   // Feature Flags
   features: {
-    realTime: process.env.NEXT_PUBLIC_ENABLE_REAL_TIME === 'true',
-    quiz: process.env.NEXT_PUBLIC_ENABLE_QUIZ === 'true',
-    analytics: process.env.NEXT_PUBLIC_ENABLE_ANALYTICS === 'true',
+    realTime: import.meta.env.VITE_ENABLE_REAL_TIME === 'true',
+    quiz: import.meta.env.VITE_ENABLE_QUIZ === 'true',
+    analytics: import.meta.env.VITE_ENABLE_ANALYTICS === 'true',
   },
   
   // Supported Languages
